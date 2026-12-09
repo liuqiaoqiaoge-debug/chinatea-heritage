@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>历代茶典馆 · 古籍茶书提要与唐宋咏茶诗卷 · 华夏茶典</title>
+  <meta name="description" content="华夏茶典历代茶典馆：收录唐代陆羽《茶经》、张又新《煎茶水记》、宋代蔡襄《茶录》、赵佶《大观茶论》、明代《茶谱》《茶疏》、清代《续茶经》及历代咏茶诗词名篇。" />
+  <link rel="canonical" href="https://chinatea.kz.ci/classics/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta name="theme-color" content="#111417" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header header-solid" id="siteHeader">
+    <div class="container header-inner">
+      <a href="../" class="brand-wordmark">
+        <span class="brand-seal" aria-hidden="true"></span>
+        <span>华夏茶典</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">典目</button>
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="../">首页总卷</a>
+        <a href="./" aria-current="page">历代茶典</a>
+        <a href="../rituals/">千年茶道</a>
+        <a href="../vessels/">传世名器</a>
+        <a href="../customs/">茶俗非遗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-masthead" aria-labelledby="pageTitle">
+      <div class="container masthead-grid">
+        <div>
+          <h1 class="masthead-title" id="pageTitle">历代茶典馆：八部传世茶书与千年咏茶诗卷</h1>
+          <p class="masthead-desc">自盛唐陆羽著《茶经》三卷开宗立派，至两宋《茶录》《大观茶论》、晚明《茶疏》及清代《续茶经》，中国茶学典籍绵延千二百年不绝。本馆汇集核心善本提要与唐宋明清茶诗，可按朝代或字词即时检索。</p>
+        </div>
+        <figure class="masthead-figure">
+          <img src="../assets/classics-scholar-study.webp" alt="临竹影花窗的传统文人书斋茶案，陈设白瓷热茶、端砚毛笔、朱砂印泥盒与素雅宣纸卷轴" width="1280" height="720" fetchpriority="high" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-celadon" aria-labelledby="booksHeading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="booksHeading">中国历代茶书善本总目提要</h2>
+          <p class="section-desc">按成书年代梳理八部最具代表性的中国传统茶学专著，呈现原书核心纲领与历史创见。</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="segmented-rail" role="tablist" aria-label="按朝代筛选茶典与茶诗" id="classicsFilterRail">
+            <button type="button" class="seg-tab" role="tab" aria-selected="true" data-cdyn="all">全部朝代</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cdyn="tang">唐代典籍</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cdyn="song">两宋典籍</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cdyn="ming">明代典籍</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cdyn="qing">清代典籍</button>
+          </div>
+          <input type="search" class="search-field" id="classicsSearchInput" placeholder="检索书名、作者或关键词：茶经 / 点茶 / 苏轼 / 惠山" aria-label="检索历代茶典与茶诗" />
+        </div>
+
+        <div class="archive-list" id="classicsArchiveList"></div>
+      </div>
+    </section>
+
+    <section class="section section-porcelain" aria-labelledby="chajingTenHeading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="chajingTenHeading">茶圣陆羽《茶经》三卷十章纲目全表</h2>
+          <p class="section-desc">《茶经》全书七千余字，十章环环相扣，兼具植物农学、制茶工艺、器物形制、烹饮规范与历史文献考据，被尊为中华茶学万世祖典。</p>
+        </div>
+
+        <div class="classic-table-wrap">
+          <table class="classic-table">
+            <thead>
+              <tr>
+                <th scope="col">卷次与篇目</th>
+                <th scope="col">核心记述范畴</th>
+                <th scope="col">千古纲领要义</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>卷上 · 一之源</strong></td>
+                <td>茶树形态、名号渊源、生长风土与药食秉性</td>
+                <td>定“茶者南方之嘉木”，明上者生烂石、中者生栎壤，立“精行俭德”茶道精神。</td>
+              </tr>
+              <tr>
+                <td><strong>卷上 · 二之具</strong></td>
+                <td>采茶与蒸压团饼十五种制茶工具</td>
+                <td>详载籯、灶、甑、杵臼、规、承、檐、芘莉、棨、扑、焙、贯、棚、穿、育之尺寸规制。</td>
+              </tr>
+              <tr>
+                <td><strong>卷上 · 三之造</strong></td>
+                <td>晴日采摘时辰、蒸捣拍压焙干七道工序与八等品鉴</td>
+                <td>确立“凌露采焉，日有雨不采，晴有云不采”及观饼面光泽辨优劣之法。</td>
+              </tr>
+              <tr>
+                <td><strong>卷中 · 四之器</strong></td>
+                <td>风炉、釜、碾、罗、则、碗等二十四事煎茶器具</td>
+                <td>构建整套唐代煎茶礼器标准，推崇越州青瓷茶碗居天下第一。</td>
+              </tr>
+              <tr>
+                <td><strong>卷下 · 五之煮</strong></td>
+                <td>炙茶火候、山水三等品第、三沸观汤与分酌沫饽</td>
+                <td>创“山水上、江水中、井水下”择水观与鱼目、连珠、腾波三沸候汤法。</td>
+              </tr>
+              <tr>
+                <td><strong>卷下 · 六之饮</strong></td>
+                <td>饮茶源流、四饮品格与九难避忌</td>
+                <td>指出造、别、器、火、水、炙、末、煮、饮“九难”皆通方得茶之真味。</td>
+              </tr>
+              <tr>
+                <td><strong>卷下 · 七之事</strong></td>
+                <td>自神农氏至唐代正史、诗赋、医书茶事史料辑录</td>
+                <td>汇考四十九条历代文献，保存汉晋六朝珍贵涉茶佚文。</td>
+              </tr>
+              <tr>
+                <td><strong>卷下 · 八之出</strong></td>
+                <td>唐代山南、淮南、浙西、剑南、浙东、黔中、江南、岭南八大茶区</td>
+                <td>中国首部全国产茶地理分布与州郡品第志。</td>
+              </tr>
+              <tr>
+                <td><strong>卷下 · 九之略</strong></td>
+                <td>山林松间、临泉野寺等特定清境下器具之从简变通</td>
+                <td>礼法谨严而不泥古，若松间石上对泉自汲，诸多繁器可随境省略。</td>
+              </tr>
+              <tr>
+                <td><strong>卷下 · 十之图</strong></td>
+                <td>以素绢书写前九篇张挂茶席座隅</td>
+                <td>令习茶者目击而存，使《茶经》化作茶室日常观照之座右铭。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-celadon-deep" aria-labelledby="poemsHeading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="poemsHeading">唐宋明清咏茶诗词名篇选粹</h2>
+          <p class="section-desc">自皎然首倡“茶道”、元稹巧构宝塔茶诗，至苏东坡活水活火、陆放翁晴窗分茶，诗与茶共同铸就了中国文人的审美风骨。</p>
+        </div>
+
+        <div class="poetry-columns" id="poemsArchiveGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">华夏茶典 · chinatea.kz.ci</p>
+          <p class="footer-mission">以正统古籍文献、历代名窑器物与中华礼俗为经纬，传承精行俭德、冲澹闲洁的中国传统茶文化。</p>
+        </div>
+        <div>
+          <p class="footer-heading">文化四馆典目</p>
+          <ul class="footer-links">
+            <li><a href="../">华夏茶典首页总卷</a></li>
+            <li><a href="../rituals/">千年茶道馆（唐煎宋点明泡清工夫）</a></li>
+            <li><a href="../vessels/">传世名器馆（名窑瓷器与宜兴紫砂）</a></li>
+            <li><a href="../customs/">茶俗非遗馆（人类非遗与九州茶礼）</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">馆藏导引</p>
+          <ul class="footer-links">
+            <li><a href="#booksHeading">历代八部茶书善本提要</a></li>
+            <li><a href="#chajingTenHeading">陆羽《茶经》十章纲目表</a></li>
+            <li><a href="#poemsHeading">历代咏茶名诗选粹</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 华夏茶典 chinatea.kz.ci · 中华传统茶文化数字典藏馆</span>
+        <span>精行俭德 · 韵高致静</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/heritage-data.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

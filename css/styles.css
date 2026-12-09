@@ -1,0 +1,1217 @@
+/* 华夏茶典 (chinatea.kz.ci) · 松烟大漆 × 故宫朱砂 × 汝窑天青 古典茶文化视觉体系 */
+
+:root {
+  /* 汝窑天青与甜白瓷浅底（零米黄套路，取宋代汝窑雨过天青与宣瓷冷雅之色） */
+  --bg-celadon: #ECF1F0;
+  --bg-celadon-deep: #DFE7E6;
+  --bg-porcelain: #F7FAFA;
+
+  /* 松烟大漆与徽墨深底（故宫漆器珍宝馆空间质感） */
+  --bg-lacquer: #111417;
+  --bg-lacquer-elev: #181D22;
+  --bg-lacquer-soft: #20272E;
+
+  /* 墨色层级（全面满足 WCAG AA/AAA 对比度） */
+  --ink-primary: #14181C;
+  --ink-muted: #434F57;
+  --ink-on-dark: #EEF3F2;
+  --ink-on-dark-muted: #AAB7BD;
+
+  /* 宫墙朱砂点睛色 */
+  --cinnabar: #A8221C;
+  --cinnabar-hover: #891A15;
+  --cinnabar-on-dark: #E2554D;
+  --cinnabar-tint: rgba(168, 34, 28, 0.08);
+
+  /* 宋版书乌丝栏与朱丝栏结构细线 */
+  --line-ink: rgba(20, 24, 28, 0.14);
+  --line-ink-strong: rgba(20, 24, 28, 0.28);
+  --line-cinnabar: rgba(168, 34, 28, 0.28);
+  --line-dark: rgba(238, 243, 242, 0.14);
+  --line-gilt: rgba(198, 158, 88, 0.30);
+
+  /* 严格两套字体：思源宋体承载古典雕版气韵，思源黑体保障正文与史料清晰易读 */
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "SimSun", serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+  /* 严格三级正文字号阶梯（首屏/页首 H1 与导航主站名豁免） */
+  --text-heading: clamp(1.75rem, 2.5vw, 2.35rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg-celadon);
+  color: var(--ink-primary);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.78;
+  color: var(--ink-primary);
+  background-color: var(--bg-celadon);
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.75rem);
+}
+
+/* 顶部单行无框导航栏：首屏无缝悬浮于 y=0 大漆画幅之上，滚动后呈现沉稳乌漆底栏 */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+
+.site-header.is-scrolled,
+.site-header.header-solid {
+  background-color: rgba(17, 20, 23, 0.96);
+  border-bottom-color: var(--line-dark);
+  box-shadow: 0 10px 28px rgba(10, 12, 15, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+  gap: 1.5rem;
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-on-dark);
+  white-space: nowrap;
+}
+
+.brand-seal {
+  display: inline-block;
+  width: 0.72rem;
+  height: 0.72rem;
+  background-color: var(--cinnabar);
+  border: 1px solid rgba(238, 243, 242, 0.55);
+  flex-shrink: 0;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.site-nav a {
+  position: relative;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: rgba(238, 243, 242, 0.86);
+  padding-block: 0.35rem;
+  white-space: nowrap;
+  transition: color 160ms var(--ease-out);
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--cinnabar-on-dark);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms var(--ease-out);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: #FFFFFF;
+}
+
+.site-nav a:hover::after,
+.site-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--line-dark);
+  color: var(--ink-on-dark);
+  font-size: var(--text-sm);
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.nav-toggle:hover {
+  background-color: rgba(238, 243, 242, 0.08);
+  border-color: rgba(238, 243, 242, 0.36);
+}
+
+/* 首屏满幅古典漆案开卷（y=0 通顶，非50/50分栏，左上方暗墨留白承载宏大宋体标题） */
+.hero {
+  position: relative;
+  min-height: 94dvh;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-lacquer);
+  color: var(--ink-on-dark);
+  overflow: hidden;
+  padding-top: 6.25rem;
+  padding-bottom: 4.5rem;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(102deg, rgba(14, 17, 20, 0.93) 0%, rgba(14, 17, 20, 0.80) 44%, rgba(14, 17, 20, 0.34) 76%, rgba(14, 17, 20, 0.48) 100%),
+    linear-gradient(180deg, rgba(14, 17, 20, 0.62) 0%, rgba(14, 17, 20, 0) 24%, rgba(14, 17, 20, 0.72) 100%);
+}
+
+.hero-stage {
+  position: relative;
+  z-index: 2;
+  max-width: 39rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--cinnabar);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.65rem, 4.6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #F6FAF9;
+  text-wrap: balance;
+}
+
+.hero-lead {
+  margin-top: 1.35rem;
+  max-width: 29rem;
+  font-size: var(--text-body);
+  color: rgba(238, 243, 242, 0.88);
+}
+
+.hero-action-row {
+  margin-top: 2rem;
+}
+
+/* 子馆开卷书眉（直接切入核心内容，不设 100vh 营销横幅） */
+.subpage-masthead {
+  background-color: var(--bg-lacquer);
+  color: var(--ink-on-dark);
+  padding-top: 7.25rem;
+  padding-bottom: 3.75rem;
+  border-bottom: 2px solid var(--cinnabar);
+}
+
+.masthead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.masthead-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 4.4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #F6FAF9;
+}
+
+.masthead-desc {
+  margin-top: 1.15rem;
+  max-width: 60ch;
+  font-size: var(--text-body);
+  color: var(--ink-on-dark-muted);
+}
+
+.masthead-figure {
+  position: relative;
+  border: 1px solid var(--line-gilt);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background-color: var(--bg-lacquer-elev);
+}
+
+.masthead-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 唯一主行动按钮（宫墙朱砂方印形制，每节至多一处） */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.75rem;
+  background-color: var(--cinnabar);
+  color: #FFFFFF;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.btn-primary:hover {
+  background-color: var(--cinnabar-hover);
+  transform: translateY(-1px);
+}
+
+/* 章节版面韵律：天青磁笺、深天青石面、松烟大漆展厅交替推进 */
+.section {
+  scroll-margin-top: 4.75rem;
+  padding-block: clamp(4.25rem, 7vw, 6.5rem);
+}
+
+.section-celadon {
+  background-color: var(--bg-celadon);
+  border-top: 1px solid var(--line-ink);
+}
+
+.section-celadon-deep {
+  background-color: var(--bg-celadon-deep);
+  border-top: 1px solid var(--line-ink);
+}
+
+.section-porcelain {
+  background-color: var(--bg-porcelain);
+  border-top: 1px solid var(--line-ink);
+}
+
+.section-lacquer {
+  background-color: var(--bg-lacquer);
+  color: var(--ink-on-dark);
+  border-top: 1px solid var(--line-gilt);
+}
+
+.section-head {
+  max-width: 48rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.section-desc {
+  margin-top: 0.9rem;
+  max-width: 64ch;
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+}
+
+.section-lacquer .section-desc {
+  color: var(--ink-on-dark-muted);
+}
+
+/* 连贯分段拨轨（古籍书签连轨，绝不堆砌离散按钮墙） */
+.segmented-rail {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line-ink-strong);
+  background-color: var(--bg-porcelain);
+}
+
+.section-lacquer .segmented-rail {
+  border-color: var(--line-gilt);
+  background-color: var(--bg-lacquer-elev);
+}
+
+.seg-tab {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line-ink);
+  padding: 0.7rem 1.35rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.seg-tab:last-child {
+  border-right: 0;
+}
+
+.section-lacquer .seg-tab {
+  border-right-color: var(--line-dark);
+  color: var(--ink-on-dark-muted);
+}
+
+.seg-tab:hover {
+  color: var(--ink-primary);
+  background-color: rgba(20, 24, 28, 0.04);
+}
+
+.section-lacquer .seg-tab:hover {
+  color: #FFFFFF;
+  background-color: rgba(238, 243, 242, 0.06);
+}
+
+.seg-tab[aria-selected="true"] {
+  background-color: var(--cinnabar);
+  color: #FFFFFF;
+}
+
+.section-lacquer .seg-tab[aria-selected="true"] {
+  background-color: var(--cinnabar);
+  color: #FFFFFF;
+}
+
+/* 搜索检索栏 */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.search-field {
+  min-width: min(100%, 19rem);
+  padding: 0.68rem 1rem;
+  font-size: var(--text-sm);
+  background-color: var(--bg-porcelain);
+  border: 1px solid var(--line-ink-strong);
+  color: var(--ink-primary);
+  transition: border-color 160ms var(--ease-out);
+}
+
+.search-field:focus {
+  outline: none;
+  border-color: var(--cinnabar);
+}
+
+/* 第一卷：四朝茶道演进互动长卷（唐煎 · 宋点 · 明泡 · 清工夫） */
+.dynasty-stage {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-top: 2.25rem;
+  border-top: 2px solid var(--ink-primary);
+}
+
+.dynasty-visual-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dynasty-photo-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line-ink-strong);
+  background-color: var(--bg-lacquer);
+}
+
+.dynasty-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dynasty-vessel-diagram {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.25rem 1.4rem;
+  background-color: var(--bg-porcelain);
+  border-left: 3px solid var(--cinnabar);
+  border-top: 1px solid var(--line-ink);
+  border-right: 1px solid var(--line-ink);
+  border-bottom: 1px solid var(--line-ink);
+}
+
+.dynasty-svg-box {
+  width: 5.25rem;
+  height: 5.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-primary);
+}
+
+.dynasty-meta-line {
+  font-size: var(--text-sm);
+  color: var(--cinnabar);
+  font-weight: 600;
+}
+
+.dynasty-title {
+  margin-top: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.dynasty-quote {
+  margin-top: 1rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line-cinnabar);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  color: var(--ink-primary);
+}
+
+.dynasty-summary {
+  margin-top: 1rem;
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+  max-width: 62ch;
+}
+
+/* 真实工序序列（仅在真实步骤中采用 1-5 仪轨序号） */
+.ritual-steps {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line-ink);
+}
+
+.ritual-step-item {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--line-ink);
+}
+
+.ritual-step-num {
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--cinnabar);
+  padding-top: 0.15rem;
+}
+
+.ritual-step-body strong {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.ritual-step-body p {
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+}
+
+/* 第二卷：宋版朱丝栏古籍原典与白话对读台 */
+.scroll-reader {
+  display: grid;
+  grid-template-columns: 17.5rem minmax(0, 1fr);
+  border: 1px solid var(--line-ink-strong);
+  background-color: var(--bg-porcelain);
+}
+
+.scroll-index {
+  border-right: 1px solid var(--line-ink-strong);
+  background-color: var(--bg-celadon);
+}
+
+.scroll-index-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-ink);
+  padding: 1.1rem 1.25rem;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.scroll-index-btn:hover {
+  background-color: rgba(168, 34, 28, 0.05);
+}
+
+.scroll-index-btn[aria-selected="true"] {
+  background-color: var(--bg-porcelain);
+  border-left: 3px solid var(--cinnabar);
+  padding-left: calc(1.25rem - 3px);
+}
+
+.scroll-index-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.scroll-index-author {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* 朱丝栏双栏对读册页 */
+.scroll-folio {
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  background-image: linear-gradient(
+    to right,
+    transparent calc(50% - 0.5px),
+    var(--line-cinnabar) calc(50% - 0.5px),
+    var(--line-cinnabar) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+}
+
+.folio-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+.folio-meta {
+  font-size: var(--text-sm);
+  color: var(--cinnabar);
+  font-weight: 600;
+}
+
+.folio-heading {
+  margin-top: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.folio-original {
+  margin-top: 1.15rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: 2;
+  color: var(--ink-primary);
+}
+
+.folio-subhead {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--cinnabar);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line-cinnabar);
+}
+
+.folio-translation {
+  margin-top: 1rem;
+  font-size: var(--text-body);
+  color: var(--ink-primary);
+}
+
+.folio-notes {
+  margin-top: 1.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line-ink);
+}
+
+.folio-notes li {
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+  margin-top: 0.55rem;
+}
+
+.folio-notes strong {
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+}
+
+/* 第三卷：松烟大漆珍宝馆 · 中国传统茶器六雅谱系 */
+.vessels-showcase-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.vessels-hero-frame {
+  border: 1px solid var(--line-gilt);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background-color: var(--bg-lacquer-elev);
+}
+
+.vessels-hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vessels-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line-gilt);
+  border-left: 1px solid var(--line-gilt);
+}
+
+.vessel-entry {
+  padding: 1.75rem;
+  border-right: 1px solid var(--line-gilt);
+  border-bottom: 1px solid var(--line-gilt);
+  background-color: var(--bg-lacquer-elev);
+  transition: background-color 180ms var(--ease-out);
+}
+
+.vessel-entry:hover {
+  background-color: var(--bg-lacquer-soft);
+}
+
+.vessel-era {
+  font-size: var(--text-sm);
+  color: var(--cinnabar-on-dark);
+  font-weight: 600;
+}
+
+.vessel-name {
+  margin-top: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.vessel-desc {
+  margin-top: 0.75rem;
+  font-size: var(--text-body);
+  color: var(--ink-on-dark-muted);
+}
+
+.vessel-match {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line-dark);
+  font-size: var(--text-sm);
+  color: var(--ink-on-dark);
+}
+
+/* 第四卷：四时二十四节气茶令与中华传统茶席礼仪 */
+.solar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.solar-panel {
+  padding: 2rem;
+  background-color: var(--bg-porcelain);
+  border-top: 2px solid var(--cinnabar);
+  border-right: 1px solid var(--line-ink);
+  border-bottom: 1px solid var(--line-ink);
+  border-left: 1px solid var(--line-ink);
+}
+
+.solar-season-meta {
+  font-size: var(--text-sm);
+  color: var(--cinnabar);
+  font-weight: 600;
+}
+
+.solar-season-title {
+  margin-top: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: 700;
+}
+
+.solar-verse {
+  margin-top: 0.9rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  color: var(--ink-primary);
+}
+
+.solar-terms-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.35rem;
+}
+
+.solar-terms-table th,
+.solar-terms-table td {
+  text-align: left;
+  padding: 0.7rem 0.6rem;
+  border-bottom: 1px solid var(--line-ink);
+  font-size: var(--text-sm);
+  vertical-align: top;
+}
+
+.solar-terms-table th {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--ink-primary);
+  border-bottom: 1px solid var(--line-ink-strong);
+}
+
+.etiquette-box {
+  padding: 2rem;
+  background-color: var(--bg-porcelain);
+  border: 1px solid var(--line-ink-strong);
+}
+
+.etiquette-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.etiquette-diagram-wrap {
+  margin-block: 1.35rem;
+  padding: 1.15rem;
+  background-color: var(--bg-celadon);
+  border: 1px solid var(--line-ink);
+}
+
+.etiquette-list li {
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line-ink);
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+}
+
+.etiquette-list strong {
+  font-family: var(--font-serif);
+  color: var(--ink-primary);
+}
+
+/* 四大传统子馆导览门庭（非对称书目横轴，拒绝千篇一律三栏卡片墙） */
+.halls-directory {
+  border-top: 2px solid var(--ink-primary);
+}
+
+.hall-row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding-block: 1.65rem;
+  border-bottom: 1px solid var(--line-ink-strong);
+  transition: padding-left 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.hall-row:hover {
+  background-color: rgba(168, 34, 28, 0.04);
+  padding-left: 0.75rem;
+}
+
+.hall-domain {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--cinnabar);
+}
+
+.hall-main h3 {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.hall-main p {
+  margin-top: 0.35rem;
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+  max-width: 62ch;
+}
+
+.hall-enter {
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--cinnabar);
+  white-space: nowrap;
+}
+
+/* 子馆通用典籍目录与史料表格样式（严禁卡套卡） */
+.archive-list {
+  border-top: 2px solid var(--ink-primary);
+}
+
+.archive-item {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--line-ink-strong);
+}
+
+.archive-meta {
+  font-size: var(--text-sm);
+  color: var(--cinnabar);
+  font-weight: 600;
+}
+
+.archive-submeta {
+  margin-top: 0.35rem;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.archive-content h3 {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.archive-excerpt {
+  margin-top: 0.65rem;
+  padding-left: 0.95rem;
+  border-left: 2px solid var(--cinnabar);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  color: var(--ink-primary);
+}
+
+.archive-explain {
+  margin-top: 0.75rem;
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+  max-width: 65ch;
+}
+
+/* 古籍数据典表 */
+.classic-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line-ink-strong);
+  background-color: var(--bg-porcelain);
+}
+
+.classic-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 38rem;
+}
+
+.classic-table th,
+.classic-table td {
+  text-align: left;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid var(--line-ink);
+  font-size: var(--text-sm);
+  vertical-align: top;
+}
+
+.classic-table th {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  background-color: var(--bg-celadon);
+  color: var(--ink-primary);
+  border-bottom: 1px solid var(--line-ink-strong);
+}
+
+/* 诗卷双列排版 */
+.poetry-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line-ink-strong);
+  border-left: 1px solid var(--line-ink-strong);
+  background-color: var(--bg-porcelain);
+}
+
+.poem-sheet {
+  padding: 2rem;
+  border-right: 1px solid var(--line-ink-strong);
+  border-bottom: 1px solid var(--line-ink-strong);
+}
+
+.poem-author {
+  font-size: var(--text-sm);
+  color: var(--cinnabar);
+  font-weight: 600;
+}
+
+.poem-title {
+  margin-top: 0.25rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+.poem-lines {
+  margin-top: 0.85rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: 1.95;
+  color: var(--ink-primary);
+}
+
+.poem-note {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line-ink);
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+}
+
+/* 页脚（松烟大漆收卷） */
+.site-footer {
+  background-color: var(--bg-lacquer);
+  color: var(--ink-on-dark-muted);
+  border-top: 2px solid var(--cinnabar);
+  padding-block: 3.5rem 2.75rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.footer-mission {
+  margin-top: 0.75rem;
+  font-size: var(--text-sm);
+  max-width: 44ch;
+}
+
+.footer-heading {
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.85rem;
+}
+
+.footer-links li + li {
+  margin-top: 0.5rem;
+}
+
+.footer-links a {
+  font-size: var(--text-sm);
+  color: var(--ink-on-dark-muted);
+  transition: color 160ms var(--ease-out);
+}
+
+.footer-links a:hover {
+  color: #FFFFFF;
+}
+
+.footer-bottom {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--text-sm);
+}
+
+/* 响应式断版（平板与 390x844 移动端） */
+@media (max-width: 980px) {
+  .dynasty-stage,
+  .masthead-grid,
+  .vessels-showcase-top,
+  .solar-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .scroll-reader {
+    grid-template-columns: 1fr;
+  }
+
+  .scroll-index {
+    display: flex;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-ink-strong);
+  }
+
+  .scroll-index-btn {
+    min-width: 11.5rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--line-ink);
+  }
+
+  .scroll-index-btn[aria-selected="true"] {
+    border-left: 0;
+    border-bottom: 3px solid var(--cinnabar);
+    padding-left: 1.25rem;
+  }
+
+  .scroll-folio {
+    background-image: none;
+  }
+
+  .folio-columns,
+  .poetry-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .vessels-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .site-nav {
+    position: fixed;
+    top: 4.5rem;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background-color: rgba(17, 20, 23, 0.98);
+    border-bottom: 1px solid var(--line-dark);
+    padding: 0.75rem 1.5rem 1.25rem;
+    transform: translateY(-130%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
+  }
+
+  .site-nav.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .site-nav a {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .hero {
+    min-height: 86dvh;
+    padding-top: 5.75rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-stage {
+    padding-left: 1rem;
+  }
+
+  .vessels-ledger {
+    grid-template-columns: 1fr;
+  }
+
+  .hall-row,
+  .archive-item {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
