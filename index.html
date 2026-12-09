@@ -19,10 +19,7 @@
   <meta name="twitter:description" content="历代茶典原典对读、四朝茶道仪轨、名窑茶器谱系与九州传统茶俗志。" />
   <meta name="twitter:image" content="https://chinatea.kz.ci/assets/hero-lacquer-celadon.jpg" />
   <link rel="preload" as="image" type="image/webp" href="./assets/hero-lacquer-celadon.webp" fetchpriority="high" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/styles.css?v=2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -94,10 +91,24 @@
       <div class="container">
         <div class="hero-stage">
           <h1 class="hero-title" id="heroHeading">千年茶脉，一盏见华夏</h1>
-          <p class="hero-lead">循《茶经》古卷、四朝茶道仪轨、传世名窑茶器与二十四节气茶礼，步入中国传统茶文化的精神原乡。</p>
+          <p class="hero-lead">揭开大唐地宫金银茶席、宋徽宗七汤斗茶与茶马古道生死背夫的千年往事，右上角可开启古琴茶乐与护眼夜读。</p>
           <div class="hero-action-row">
-            <a href="#dynasties" class="btn-primary">展读四朝茶道长卷</a>
+            <a href="#stories" class="btn-primary">先读五桩千年茶史奇闻</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-porcelain" id="stories" aria-labelledby="storiesHeading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="storiesHeading">茶史五卷奇闻：那些课本未曾细讲的中国茶人往事</h2>
+          <p class="section-desc">传统文化从非枯燥教条。从尘封千年的皇室地宫、亡国天子的点茶绝技，到贫农皇帝的一道诏书与饭桌三声叩指，每篇两分钟读懂一段鲜活历史，亦可点击听卷朗读或开启右上角琴音伴读。</p>
+        </div>
+
+        <div class="story-salon" id="storySalon">
+          <div class="story-toc" role="tablist" aria-label="选择茶史奇闻篇章" id="storyToc"></div>
+          <article class="story-stage" id="storyStage" aria-live="polite"></article>
         </div>
       </div>
     </section>
@@ -281,7 +292,7 @@
     </div>
   </footer>
 
-  <script src="./js/heritage-data.js"></script>
-  <script src="./js/app.js"></script>
+  <script src="./js/heritage-data.js?v=2"></script>
+  <script src="./js/app.js?v=2"></script>
 </body>
 </html>

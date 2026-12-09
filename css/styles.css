@@ -59,6 +59,24 @@ html {
   color: var(--ink-primary);
 }
 
+html[data-reading-size="large"] {
+  font-size: 18px;
+}
+
+/* 松烟夜读护眼模式：全站浅底切换为温润徽墨漆匣色，长文久读不刺眼 */
+html[data-reading-theme="night"] {
+  --bg-celadon: #14181D;
+  --bg-celadon-deep: #101418;
+  --bg-porcelain: #1B2128;
+  --ink-primary: #ECEFEA;
+  --ink-muted: #A6B2BA;
+  --cinnabar: #D9483F;
+  --cinnabar-hover: #C23830;
+  --line-ink: rgba(236, 239, 234, 0.14);
+  --line-ink-strong: rgba(236, 239, 234, 0.28);
+  --line-cinnabar: rgba(217, 72, 63, 0.34);
+}
+
 body {
   font-family: var(--font-sans);
   font-size: var(--text-body);
@@ -467,6 +485,260 @@ ol {
 .search-field:focus {
   outline: none;
   border-color: var(--cinnabar);
+}
+
+/* 顶部朱砂阅读进度细线 */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  z-index: 95;
+  pointer-events: none;
+  background: transparent;
+}
+
+.reading-progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: var(--cinnabar-on-dark);
+  transform-origin: left center;
+}
+
+/* 顶部雅读伴侣控件（琴音伴读 · 大字 · 夜读） */
+.header-tools {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(238, 243, 242, 0.24);
+  background-color: rgba(17, 20, 23, 0.42);
+}
+
+.reader-tool-btn {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid rgba(238, 243, 242, 0.18);
+  color: rgba(238, 243, 242, 0.88);
+  font-size: var(--text-sm);
+  padding: 0.32rem 0.72rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.reader-tool-btn:last-child {
+  border-right: 0;
+}
+
+.reader-tool-btn:hover {
+  color: #FFFFFF;
+  background-color: rgba(238, 243, 242, 0.10);
+}
+
+.reader-tool-btn[aria-pressed="true"] {
+  background-color: var(--cinnabar);
+  color: #FFFFFF;
+}
+
+/* 茶史奇闻沉浸故事席（提升阅读意愿的叙事长卷） */
+.story-salon {
+  display: grid;
+  grid-template-columns: 18.5rem minmax(0, 1fr);
+  border: 1px solid var(--line-ink-strong);
+  background-color: var(--bg-porcelain);
+}
+
+.story-toc {
+  border-right: 1px solid var(--line-ink-strong);
+  background-color: var(--bg-celadon);
+}
+
+.story-toc-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-ink);
+  padding: 1.15rem 1.25rem;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.story-toc-btn:hover {
+  background-color: rgba(168, 34, 28, 0.06);
+}
+
+.story-toc-btn[aria-selected="true"] {
+  background-color: var(--bg-porcelain);
+  border-left: 3px solid var(--cinnabar);
+  padding-left: calc(1.25rem - 3px);
+}
+
+.story-toc-hook {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--cinnabar);
+  font-weight: 600;
+}
+
+.story-toc-title {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.45;
+}
+
+.story-stage {
+  scroll-margin-top: 5.5rem;
+  padding: clamp(1.85rem, 4vw, 3.1rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.story-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line-ink);
+}
+
+.story-meta {
+  font-size: var(--text-sm);
+  color: var(--cinnabar);
+  font-weight: 600;
+}
+
+.listen-toggle {
+  background: transparent;
+  border: 1px solid var(--line-ink-strong);
+  padding: 0.36rem 0.9rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.listen-toggle:hover {
+  border-color: var(--cinnabar);
+  color: var(--cinnabar);
+}
+
+.listen-toggle[aria-pressed="true"] {
+  background-color: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: #FFFFFF;
+}
+
+.story-headline {
+  margin-top: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.32;
+  max-width: 32ch;
+}
+
+.story-pullquote {
+  margin-top: 1.15rem;
+  padding: 0.85rem 1.15rem;
+  border-left: 3px solid var(--cinnabar);
+  background-color: var(--bg-celadon);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  color: var(--ink-primary);
+  max-width: 62ch;
+}
+
+.story-prose {
+  margin-top: 1.35rem;
+  max-width: 63ch;
+}
+
+.story-prose p + p {
+  margin-top: 1.1rem;
+}
+
+.story-prose p:first-child::first-letter {
+  font-family: var(--font-serif);
+  font-size: 2.35em;
+  font-weight: 700;
+  float: left;
+  line-height: 0.92;
+  padding-right: 0.35rem;
+  padding-top: 0.08rem;
+  color: var(--cinnabar);
+}
+
+.story-next-bar {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.story-takeaway {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.story-next-link {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--cinnabar);
+  padding-bottom: 0.15rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--cinnabar);
+  cursor: pointer;
+  transition: opacity 160ms var(--ease-out);
+}
+
+.story-next-link:hover {
+  opacity: 0.78;
+}
+
+/* 卷末顺卷续读引导席 */
+.next-chapter-bridge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2rem 2.25rem;
+  background-color: var(--bg-porcelain);
+  border-left: 3px solid var(--cinnabar);
+  border-top: 1px solid var(--line-ink-strong);
+  border-right: 1px solid var(--line-ink-strong);
+  border-bottom: 1px solid var(--line-ink-strong);
+}
+
+.bridge-question {
+  font-size: var(--text-sm);
+  color: var(--cinnabar);
+  font-weight: 600;
+}
+
+.bridge-title {
+  margin-top: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-primary);
 }
 
 /* 第一卷：四朝茶道演进互动长卷（唐煎 · 宋点 · 明泡 · 清工夫） */
@@ -1105,24 +1377,28 @@ ol {
     grid-template-columns: 1fr;
   }
 
-  .scroll-reader {
+  .scroll-reader,
+  .story-salon {
     grid-template-columns: 1fr;
   }
 
-  .scroll-index {
+  .scroll-index,
+  .story-toc {
     display: flex;
     overflow-x: auto;
     border-right: 0;
     border-bottom: 1px solid var(--line-ink-strong);
   }
 
-  .scroll-index-btn {
-    min-width: 11.5rem;
+  .scroll-index-btn,
+  .story-toc-btn {
+    min-width: 12.5rem;
     border-bottom: 0;
     border-right: 1px solid var(--line-ink);
   }
 
-  .scroll-index-btn[aria-selected="true"] {
+  .scroll-index-btn[aria-selected="true"],
+  .story-toc-btn[aria-selected="true"] {
     border-left: 0;
     border-bottom: 3px solid var(--cinnabar);
     padding-left: 1.25rem;
@@ -1143,6 +1419,18 @@ ol {
 }
 
 @media (max-width: 760px) {
+  .header-inner {
+    gap: 0.6rem;
+  }
+
+  .brand-wordmark {
+    font-size: 1.25rem;
+  }
+
+  .reader-tool-btn {
+    padding: 0.3rem 0.52rem;
+  }
+
   .nav-toggle {
     display: inline-flex;
     align-items: center;
