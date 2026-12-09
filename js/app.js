@@ -370,7 +370,7 @@
       }
 
       if (shouldScroll) {
-        stageEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        stageEl.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
