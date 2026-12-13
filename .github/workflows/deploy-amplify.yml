@@ -1,0 +1,71 @@
+name: Auto Deploy to AWS Amplify (chinatea.kz.ci)
+# Push to main -> GitHub Actions -> AWS Amplify (ap-southeast-2), via OIDC (zero static secrets)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: amplify-deploy-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::242618309029:role/github-amplify-deploy-4sites
+          aws-region: ap-southeast-2
+
+      - name: Pack production site zip
+        run: |
+          python3 - <<'PY'
+          import os, zipfile
+
+          exclude_dirs = {'.git', '.github', '_backup_v1', '_growth', 'node_modules'}
+          count = 0
+          with zipfile.ZipFile('/tmp/site-deploy.zip', 'w', zipfile.ZIP_DEFLATED) as zf:
+              for root, dirs, files in os.walk('.'):
+                  dirs[:] = [d for d in dirs if d not in exclude_dirs]
+                  for name in files:
+                      if name.endswith('.md'):
+                          continue
+                      abs_path = os.path.join(root, name)
+                      rel_path = os.path.relpath(abs_path, '.').replace('\\', '/')
+                      zf.write(abs_path, rel_path)
+                      count += 1
+          print(f'Packed {count} files into /tmp/site-deploy.zip')
+          PY
+
+      - name: Deploy zip to AWS Amplify (dtu4c54vrg50g / main)
+        env:
+          APP_ID: dtu4c54vrg50g
+          BRANCH: main
+          AWS_REGION: ap-southeast-2
+        run: |
+          set -euo pipefail
+          DEP_JSON=$(aws amplify create-deployment --app-id "$APP_ID" --branch-name "$BRANCH" --region "$AWS_REGION" --output json)
+          JOB_ID=$(echo "$DEP_JSON" | jq -r '.jobId')
+          UPLOAD_URL=$(echo "$DEP_JSON" | jq -r '.zipUploadUrl')
+          echo "Created Amplify job: $JOB_ID"
+          curl -fsSL -X PUT -H "Content-Type: application/zip" --upload-file /tmp/site-deploy.zip "$UPLOAD_URL"
+          aws amplify start-deployment --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$JOB_ID" --region "$AWS_REGION" --output json > /dev/null
+          for i in $(seq 1 60); do
+            STATUS=$(aws amplify get-job --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$JOB_ID" --region "$AWS_REGION" --query 'job.summary.status' --output text)
+            echo "Poll #$i: $STATUS"
+            if [ "$STATUS" = "SUCCEED" ]; then echo "Deployment succeeded!"; exit 0; fi
+            if [ "$STATUS" = "FAILED" ] || [ "$STATUS" = "CANCELLED" ]; then echo "Deployment failed: $STATUS"; exit 1; fi
+            sleep 3
+          done
+          echo "Timed out waiting for Amplify deployment"
+          exit 1
