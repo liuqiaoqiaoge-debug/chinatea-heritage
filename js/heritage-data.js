@@ -1,4 +1,4 @@
-/* 华夏茶典 (chinatea.kz.ci) · 中国传统茶文化核心史料库（零破折号规范文本） */
+/* 华夏茶典 (main.dtu4c54vrg50g.amplifyapp.com) · 中国传统茶文化核心史料库（零破折号规范文本） */
 
 window.HERITAGE_DATA = {
   dynasties: {

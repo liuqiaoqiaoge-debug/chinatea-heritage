@@ -1,4 +1,4 @@
-name: Auto Deploy to AWS Amplify (chinatea.kz.ci)
+name: Auto Deploy to AWS Amplify (main.dtu4c54vrg50g.amplifyapp.com)
 # Push to main -> GitHub Actions -> AWS Amplify (ap-southeast-2), via OIDC (zero static secrets)
 
 on:

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chinatea.kz.ci/sitemap.xml
+Sitemap: https://main.dtu4c54vrg50g.amplifyapp.com/sitemap.xml

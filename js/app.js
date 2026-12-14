@@ -1,4 +1,4 @@
-/* 华夏茶典 (chinatea.kz.ci) · 沉浸雅读、古琴伴读茶乐、语音听卷与子馆渲染引擎 */
+/* 华夏茶典 (main.dtu4c54vrg50g.amplifyapp.com) · 沉浸雅读、古琴伴读茶乐、语音听卷与子馆渲染引擎 */
 
 (function () {
   "use strict";
